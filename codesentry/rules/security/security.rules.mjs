@@ -87,6 +87,25 @@ export const securityRules = [
       );
     },
   },
+  {
+    id: "popia_pii_log",
+    description: "Logging potential POPIA PII fields (email, phone, idNumber, taxNumber) via console/logger",
+    scan(content, rel, ctx) {
+      if (!appliesTo(rel, ctx, "popia_pii_log")) return [];
+      if (/\.(?:test|spec)\.[jt]sx?$/.test(rel)) return [];
+      return scanLines(
+        content,
+        /\b(?:console\.(?:log|info|warn|debug)|logger\.(?:info|warn|debug))\s*\([^)]*\b(?:email|phone|mobile|id_?number|vat_?number|tax_?number|sa_?id)\b/gi,
+        (m) => ({
+          rule: "popia_pii_log",
+          severity: "warn",
+          targetToken: m[0].slice(0, 40),
+          recommendation: "Redact or hash PII fields before logging to remain POPIA-compliant.",
+        }),
+        { oncePerLine: true, skipLine: isLineComment }
+      );
+    },
+  },
 ];
 
 export default securityRules;

@@ -5,7 +5,7 @@ import {
   runMislocatedCitizenCheck,
   runMissingRoleSuffixCheck,
 } from "../../src/core/scanner.mjs";
-import { appliesTo, ruleOptions } from "../../src/core/rule-utils.mjs";
+import { appliesTo, isLineComment, ruleOptions, scanLines } from "../../src/core/rule-utils.mjs";
 
 export const structureRules = [
   {
@@ -65,6 +65,29 @@ export const structureRules = [
     scan(content, rel, ctx) {
       if (!appliesTo(rel, ctx, "missing_role_suffix")) return [];
       return runMissingRoleSuffixCheck(content, rel, ctx);
+    },
+  },
+  {
+    id: "pom_scope_bypass",
+    description: "Playwright Page Object calls page.locator() directly instead of scoping through this.scope (L49)",
+    scan(content, rel, ctx) {
+      if (!appliesTo(rel, ctx, "pom_scope_bypass")) return [];
+      const norm = rel.replace(/\\/g, "/");
+      if (!/(?:page-objects|\.page\.ts$)/.test(norm) || /BasePage/.test(norm)) return [];
+      return scanLines(
+        content,
+        /\b(?:this\.)?page\.locator\s*\(/g,
+        (m) => {
+          if (/page\.locator\s*\(\s*["']main["']\s*\)/.test(m.input ?? "")) return null;
+          return {
+            rule: "pom_scope_bypass",
+            severity: "warn",
+            targetToken: m[0].trim(),
+            recommendation: "Use `this.scope.locator(...)` (from BasePage `<main>`) instead of `page.locator(...)`.",
+          };
+        },
+        { oncePerLine: true, skipLine: isLineComment }
+      );
     },
   },
 ];

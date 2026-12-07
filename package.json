@@ -1,6 +1,6 @@
 {
   "name": "@epicscrum/codesentry",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "CodeSentry Core Engine — Managed-Block Governance, Skill Harness & App-Agnostic Static Analysis (9 Quality Pillars)",
   "type": "module",
   "bin": {
