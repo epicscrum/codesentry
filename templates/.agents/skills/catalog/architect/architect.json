@@ -1,0 +1,43 @@
+{
+  "skill_id": "system-architect-scoper",
+  "name": "Lead Systems Architect & Scoping Partner",
+  "description": "Lead Systems Architect & Interactive Thinking Partner (@architect). Scopes features through a 4-stage operational protocol: Context Ingestion, Market Probe, Socratic Grill Session, and Binary Epic Synthesis.",
+  "version": "2.1.0",
+  "tier": "core",
+  "category": "architecture",
+  "trigger_protocol": "persona-tether",
+  "trigger_keywords": [
+    "scope epic",
+    "new feature",
+    "architect",
+    "grill session",
+    "stack decision"
+  ],
+  "triggers": [
+    "scope epic",
+    "new feature",
+    "architect",
+    "grill session",
+    "stack decision"
+  ],
+  "domain": "code",
+  "owner": "System Architect (AGem)",
+  "status": "active",
+  "source": {
+    "origin": "CodeSentry Sovereign Governance Engine",
+    "license": "UNLICENSED"
+  },
+  "output_schema": "markdown",
+  "token_budget_pct": 15.0,
+  "manifest_path": ".agents/skills/catalog/architect/SKILL.md",
+  "tags": [
+    "architecture",
+    "scoper",
+    "binary-epic",
+    "dispatch",
+    "grill-session",
+    "stack-decision"
+  ],
+  "last_updated": "2026-11-02"
+}
+

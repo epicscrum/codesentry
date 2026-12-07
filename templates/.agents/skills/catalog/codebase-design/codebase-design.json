@@ -1,0 +1,48 @@
+{
+  "skill_id": "codebase-design",
+  "name": "Deep Module Design Vocabulary (Codebase Design)",
+  "description": "Enforces John Ousterhout's deep module principles, minimal interface complexity, and clean seam boundaries before implementation.",
+  "version": "2.0.0",
+  "tier": "core",
+  "category": "architecture",
+  "trigger_protocol": "trigger-phrase-match",
+  "trigger_keywords": [
+    "deep module",
+    "codebase design",
+    "module interface",
+    "seam",
+    "deepening",
+    "ousterhout"
+  ],
+  "triggers": [
+    "deep module",
+    "codebase design",
+    "module interface",
+    "seam",
+    "deepening",
+    "ousterhout"
+  ],
+  "domain": "code",
+  "owner": "Matt Pocock (Total TypeScript)",
+  "status": "active",
+  "source": {
+    "origin": "Matt Pocock — Codebase Design / Deep Modules (mattpocock/skills)",
+    "license": "MIT"
+  },
+  "dependencies": [
+    "node",
+    "npx"
+  ],
+  "output_schema": "markdown",
+  "token_budget_pct": 5.0,
+  "manifest_path": ".agents/skills/catalog/codebase-design/SKILL.md",
+  "tags": [
+    "architecture",
+    "deep-modules",
+    "interfaces",
+    "seams",
+    "design"
+  ],
+  "last_updated": "2026-11-01"
+}
+

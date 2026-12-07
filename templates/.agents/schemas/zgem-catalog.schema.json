@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zgem.local/schemas/skills/zgem-catalog.schema.json",
+  "title": "ZGem Skills Master Catalog",
+  "description": "JSON Schema draft-07 contract for the ZGem master catalog file (.cline/skills/index.json). Validates the catalog wrapper around individual skill manifests — NOT the individual skill manifests themselves (see zgem-skill.schema.json for those).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "catalog_version",
+    "last_updated",
+    "owner",
+    "description",
+    "tier_definitions",
+    "trigger_protocols",
+    "skills",
+    "summary"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Schema reference for catalog files.",
+      "type": "string"
+    },
+    "catalog_version": {
+      "description": "Semver version of the catalog format itself.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[a-zA-Z0-9.]+)?$"
+    },
+    "last_updated": {
+      "description": "ISO 8601 date (YYYY-MM-DD) the catalog was last modified.",
+      "type": "string",
+      "format": "date"
+    },
+    "owner": {
+      "description": "Persona responsible for the catalog.",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60
+    },
+    "description": {
+      "description": "Human-readable catalog description.",
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 400
+    },
+    "tier_definitions": {
+      "description": "Tier semantics used by skills[].tier.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["core", "extended", "lazy"],
+      "properties": {
+        "core": { "type": "string", "minLength": 10 },
+        "extended": { "type": "string", "minLength": 10 },
+        "lazy": { "type": "string", "minLength": 10 }
+      }
+    },
+    "trigger_protocols": {
+      "description": "Activation protocol semantics.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "explicit-invocation",
+        "trigger-phrase-match",
+        "codebase-evidence",
+        "manual-invocation"
+      ],
+      "properties": {
+        "explicit-invocation": { "type": "string" },
+        "trigger-phrase-match": { "type": "string" },
+        "codebase-evidence": { "type": "string" },
+        "manual-invocation": { "type": "string" }
+      }
+    },
+    "skills": {
+      "description": "Array of individual skill manifest entries. Each entry MUST itself conform to zgem-skill.schema.json (validated separately by AJV at build time, not by VS Code at edit time).",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object"
+      }
+    },
+    "summary": {
+      "description": "Aggregate counts for quick catalog introspection.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_skills", "by_tier", "by_domain", "by_owner"],
+      "properties": {
+        "total_skills": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active_skills": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "archived_skills": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_tier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["core", "extended", "lazy"],
+          "properties": {
+            "core": { "type": "integer", "minimum": 0 },
+            "extended": { "type": "integer", "minimum": 0 },
+            "lazy": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "by_domain": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "by_owner": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

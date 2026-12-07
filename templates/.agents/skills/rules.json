@@ -1,0 +1,37 @@
+{
+  "skill_id": "rules-gatekeeper",
+  "name": "Rules Gatekeeper (CodeSentry)",
+  "description": "Judiciary role enforcing the 9 Quality Pillars, C74 file gravity ceilings, strict type integrity (zero any), blast radius bounds in DISPATCH.json, and pre-commit verification.",
+  "version": "2.0.0",
+  "tier": "core",
+  "trigger_protocol": "persona-tether",
+  "trigger_keywords": [
+    "rules",
+    "gatekeeper",
+    "codesentry",
+    "9-pillars",
+    "audit",
+    "compliance",
+    "file-gravity",
+    "zero-any"
+  ],
+  "domain": "rules",
+  "owner": "Rules Gatekeeper (CodeSentry)",
+  "status": "active",
+  "source": {
+    "origin": "CodeSentry Sovereign Governance Engine",
+    "license": "UNLICENSED"
+  },
+  "output_schema": "report",
+  "token_budget_pct": 10.0,
+  "manifest_path": ".agents/skills/rules.json",
+  "tags": [
+    "rules",
+    "gatekeeper",
+    "governance",
+    "audit",
+    "9-pillars"
+  ],
+  "last_updated": "2026-11-01"
+}
+

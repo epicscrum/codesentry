@@ -1,0 +1,1428 @@
+{
+  "$schema": "../schemas/zgem-catalog.schema.json",
+  "catalog_version": "2.1.0",
+  "last_updated": "2026-11-02",
+  "owner": "Rules Gatekeeper (CodeSentry)",
+  "description": "CodeSentry Sovereign Agent Skills Master Catalog — Core Governance Manifests (Rules, Docs, Architect) and Portable Skills Catalog.",
+  "tier_definitions": {
+    "core": "Loaded at session boot or referenced in >1 task per sprint. Mandatory retention.",
+    "extended": "Loaded on trigger-phrase or codebase-evidence match. Quarterly review for promotion to core.",
+    "lazy": "Loaded only via explicit @skill:<name> invocation. Subject to anti-rationalization discipline."
+  },
+  "trigger_protocols": {
+    "explicit-invocation": "User types @skill:<name> in the prompt.",
+    "trigger-phrase-match": "User prompt contains a registered trigger keyword from trigger_keywords[].",
+    "codebase-evidence": "codebase_search result points to a skill manifest whose trigger_keywords match.",
+    "manual-invocation": "Operator manually references the skill via @skill: directive."
+  },
+  "skills": [
+    {
+      "skill_id": "rules-gatekeeper",
+      "name": "Rules Gatekeeper (CodeSentry)",
+      "description": "Judiciary role enforcing the 9 Quality Pillars, C74 file gravity ceilings, strict type integrity (zero any), blast radius bounds in DISPATCH.json, and pre-commit verification.",
+      "version": "2.0.0",
+      "tier": "core",
+      "trigger_protocol": "persona-tether",
+      "trigger_keywords": [
+        "rules",
+        "gatekeeper",
+        "codesentry",
+        "9-pillars",
+        "audit",
+        "compliance",
+        "file-gravity",
+        "zero-any"
+      ],
+      "domain": "rules",
+      "owner": "Rules Gatekeeper (CodeSentry)",
+      "status": "active",
+      "source": {
+        "origin": "CodeSentry Sovereign Governance Engine",
+        "license": "UNLICENSED"
+      },
+      "output_schema": "report",
+      "token_budget_pct": 10,
+      "manifest_path": ".agents/skills/rules.json",
+      "tags": [
+        "rules",
+        "gatekeeper",
+        "governance",
+        "audit",
+        "9-pillars"
+      ],
+      "last_updated": "2026-11-01"
+    },
+    {
+      "skill_id": "docs-scribe",
+      "name": "Scribe (Documentation Engine)",
+      "description": "Documentation role maintaining Diátaxis alignment across tutorials, how-to runbooks, reference docs, and architectural explanations in lockstep with codebase mutations.",
+      "version": "2.0.0",
+      "tier": "core",
+      "trigger_protocol": "persona-tether",
+      "trigger_keywords": [
+        "docs",
+        "scribe",
+        "diataxis",
+        "how-to",
+        "reference",
+        "tutorial",
+        "explanation",
+        "documentation"
+      ],
+      "domain": "docs",
+      "owner": "Scribe (Docs AI)",
+      "status": "active",
+      "source": {
+        "origin": "Diátaxis Documentation Framework",
+        "license": "UNLICENSED"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 10,
+      "manifest_path": ".agents/skills/docs.json",
+      "tags": [
+        "docs",
+        "scribe",
+        "diataxis",
+        "runbook",
+        "reference"
+      ],
+      "last_updated": "2026-11-01"
+    },
+    {
+      "skill_id": "architect-scoper",
+      "name": "System Architect (Scoper)",
+      "description": "Architectural scoping role authoring v2.0.0 binary epics, staging .agent-relay/DISPATCH.json state machine buffers, isolating worktree boundaries, and configuring allowed_files blast radiuses.",
+      "version": "2.0.0",
+      "tier": "core",
+      "trigger_protocol": "persona-tether",
+      "trigger_keywords": [
+        "architect",
+        "scoper",
+        "binary-epic",
+        "dispatch",
+        "worktree-scoping",
+        "allowed-files",
+        "system-design"
+      ],
+      "domain": "code",
+      "owner": "System Architect (AGem)",
+      "status": "active",
+      "source": {
+        "origin": "CodeSentry Two-Part Loop Foundry",
+        "license": "UNLICENSED"
+      },
+      "output_schema": "json",
+      "token_budget_pct": 15,
+      "manifest_path": ".agents/skills/architect.json",
+      "tags": [
+        "architect",
+        "scoper",
+        "dispatch",
+        "worktree",
+        "epic"
+      ],
+      "last_updated": "2026-11-01"
+    },
+    {
+      "skill_id": "archify-visualizer",
+      "name": "Archify Visualizer — Interactive System-Map & Architecture-Delta Generator",
+      "version": "1.0.0",
+      "tier": "core",
+      "auto_invoke": false,
+      "disable_model_invocation": true,
+      "trigger_protocol": "user-command",
+      "trigger_keywords": [
+        "archify-visualizer",
+        "system-map",
+        "visual-topology",
+        "ir-compilation",
+        "interactive-map",
+        "topology-visualizer",
+        "@skill:archify-visualizer"
+      ],
+      "domain": "docs",
+      "owner": "Rules Gem (CodeSentry) + 08-docs-ai",
+      "status": "active",
+      "source": {
+        "origin": "Archify CLI deterministic IR → HTML/SVG compiler + .clinerules §1.2 Zoo Codebase Index Protocol",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "report",
+      "token_budget_pct": 4,
+      "manifest_path": ".agents/skills/catalog/archify-visualizer/SKILL.md"
+    },
+    {
+      "skill_id": "ask-matt",
+      "name": "Ask Matt (Skill Router)",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "explicit-invocation",
+      "trigger_keywords": [
+        "which skill",
+        "skill router",
+        "ask matt",
+        "route skill"
+      ],
+      "domain": "rules",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Ask Matt router",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 0.5,
+      "manifest_path": ".agents/skills/catalog/ask-matt/SKILL.md"
+    },
+    {
+      "skill_id": "claude-handoff",
+      "name": "Claude Code Background Agent Handoff",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "explicit-invocation",
+      "trigger_keywords": [
+        "hand off",
+        "background agent",
+        "fresh session"
+      ],
+      "domain": "ops",
+      "owner": "Antigravity IDE",
+      "status": "active",
+      "source": {
+        "origin": "Claude Code Skills Catalog"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 1,
+      "manifest_path": ".agents/skills/catalog/claude-handoff/SKILL.md"
+    },
+    {
+      "skill_id": "code-review",
+      "name": "Two-Axis Code Review (Standards + Spec)",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "code review",
+        "review since",
+        "standards review",
+        "spec review"
+      ],
+      "domain": "rules",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Code Review skill",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "report",
+      "token_budget_pct": 5,
+      "manifest_path": ".agents/skills/catalog/code-review/SKILL.md"
+    },
+    {
+      "skill_id": "codebase-design",
+      "name": "Deep Module Design Vocabulary (Codebase Design)",
+      "description": "Enforces John Ousterhout's deep module principles, minimal interface complexity, and clean seam boundaries before implementation.",
+      "version": "2.0.0",
+      "tier": "core",
+      "category": "architecture",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "deep module",
+        "codebase design",
+        "module interface",
+        "seam",
+        "deepening",
+        "ousterhout"
+      ],
+      "triggers": [
+        "deep module",
+        "codebase design",
+        "module interface",
+        "seam",
+        "deepening",
+        "ousterhout"
+      ],
+      "domain": "code",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Codebase Design / Deep Modules (mattpocock/skills)",
+        "license": "MIT"
+      },
+      "dependencies": [
+        "node",
+        "npx"
+      ],
+      "output_schema": "markdown",
+      "token_budget_pct": 5,
+      "manifest_path": ".agents/skills/catalog/codebase-design/SKILL.md",
+      "tags": [
+        "architecture",
+        "deep-modules",
+        "interfaces",
+        "seams",
+        "design"
+      ],
+      "last_updated": "2026-11-01"
+    },
+    {
+      "skill_id": "diagnosing-bugs",
+      "name": "6-Phase Defect Triage Loop (Diagnosing Bugs)",
+      "description": "Structured 6-phase defect triage loop for hard bugs and performance regressions, integrated into the 80/20 maintenance cadence (Sprint Loop 4).",
+      "version": "2.0.0",
+      "tier": "core",
+      "category": "debugging",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "diagnose",
+        "debug this",
+        "bug",
+        "defect triage",
+        "performance regression",
+        "slow",
+        "failing test"
+      ],
+      "triggers": [
+        "diagnose",
+        "debug this",
+        "bug",
+        "defect triage",
+        "performance regression",
+        "slow",
+        "failing test"
+      ],
+      "domain": "code",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Diagnosing Bugs (mattpocock/skills)",
+        "license": "MIT"
+      },
+      "dependencies": [
+        "node",
+        "npx"
+      ],
+      "output_schema": "markdown",
+      "token_budget_pct": 5,
+      "manifest_path": ".agents/skills/catalog/diagnosing-bugs/SKILL.md",
+      "tags": [
+        "debugging",
+        "triage",
+        "reproduction",
+        "maintenance",
+        "defect"
+      ],
+      "last_updated": "2026-11-01"
+    },
+    {
+      "skill_id": "domain-modeling",
+      "name": "Domain Modeling & ADR Authoring",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "domain model",
+        "adr",
+        "context.md",
+        "glossary"
+      ],
+      "domain": "rules",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Domain Modeling",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 3,
+      "manifest_path": ".agents/skills/catalog/domain-modeling/SKILL.md"
+    },
+    {
+      "skill_id": "git-guardrails-claude-code",
+      "name": "Claude Code Git Guardrail Hooks",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "git guardrail",
+        "block git push",
+        "block reset hard",
+        "claude code hook"
+      ],
+      "domain": "ops",
+      "owner": "Antigravity IDE",
+      "status": "active",
+      "source": {
+        "origin": "Claude Code Skills Catalog"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 2,
+      "manifest_path": ".agents/skills/catalog/git-guardrails-claude-code/SKILL.md"
+    },
+    {
+      "skill_id": "grill-me",
+      "name": "Pre-Epic Scoping Interview (Grill Me)",
+      "description": "Pre-epic scoping interview to relentlessly grill the human architect on assumptions, design trees, and runtime trade-offs before implementation.",
+      "version": "2.0.0",
+      "tier": "extended",
+      "category": "scoping",
+      "trigger_protocol": "user-command",
+      "trigger_keywords": [
+        "grill me",
+        "interview me",
+        "stress test plan",
+        "scope epic",
+        "pre-epic scoping",
+        "design tree"
+      ],
+      "triggers": [
+        "grill me",
+        "interview me",
+        "stress test plan",
+        "scope epic",
+        "pre-epic scoping",
+        "design tree"
+      ],
+      "domain": "rules",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Grill Me (mattpocock/skills)",
+        "license": "MIT"
+      },
+      "dependencies": [
+        "node",
+        "npx"
+      ],
+      "output_schema": "markdown",
+      "token_budget_pct": 5,
+      "manifest_path": ".agents/skills/catalog/grill-me/SKILL.md",
+      "tags": [
+        "scoping",
+        "architecture",
+        "interview",
+        "design-tree",
+        "epic"
+      ],
+      "last_updated": "2026-11-01"
+    },
+    {
+      "skill_id": "grill-with-docs",
+      "name": "Grilling with ADR + Glossary Output",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "grill with docs",
+        "scope creep",
+        "spec clarification",
+        "ambiguity check"
+      ],
+      "domain": "rules",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Grill with Docs",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 3,
+      "manifest_path": ".agents/skills/catalog/grill-with-docs/SKILL.md"
+    },
+    {
+      "skill_id": "grilling",
+      "name": "Generic Grilling Trigger",
+      "version": "1.0.0",
+      "tier": "extended",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "grill",
+        "stress test",
+        "poke holes"
+      ],
+      "domain": "rules",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Grilling",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 2,
+      "manifest_path": ".agents/skills/catalog/grilling/SKILL.md"
+    },
+    {
+      "skill_id": "handoff",
+      "name": "Conversation → Handoff Document",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "explicit-invocation",
+      "trigger_keywords": [
+        "handoff",
+        "agent transfer",
+        "context compaction"
+      ],
+      "domain": "docs",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Handoff",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 2.5,
+      "manifest_path": ".agents/skills/catalog/handoff/SKILL.md"
+    },
+    {
+      "skill_id": "implement",
+      "name": "Implement from Spec or Tickets",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "explicit-invocation",
+      "trigger_keywords": [
+        "implement",
+        "build from spec"
+      ],
+      "domain": "code",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Implement",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "tsx",
+      "token_budget_pct": 6,
+      "manifest_path": ".agents/skills/catalog/implement/SKILL.md"
+    },
+    {
+      "skill_id": "implement-spec",
+      "name": "Implement a Single Specification",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "explicit-invocation",
+      "trigger_keywords": [
+        "implement spec",
+        "spec to code"
+      ],
+      "domain": "code",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Implement Spec",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "tsx",
+      "token_budget_pct": 5.5,
+      "manifest_path": ".agents/skills/catalog/implement-spec/SKILL.md"
+    },
+    {
+      "skill_id": "improve-codebase-architecture",
+      "name": "Deepening Opportunities → HTML Report",
+      "version": "1.0.0",
+      "tier": "extended",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "improve architecture",
+        "deepening opportunities",
+        "html report"
+      ],
+      "domain": "code",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Improve Codebase Architecture",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "report",
+      "token_budget_pct": 4.5,
+      "manifest_path": ".agents/skills/catalog/improve-codebase-architecture/SKILL.md"
+    },
+    {
+      "skill_id": "loop-me",
+      "name": "Grill Me About Workflow Specs",
+      "version": "1.0.0",
+      "tier": "extended",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "loop me",
+        "workflow spec",
+        "interview me about workflows"
+      ],
+      "domain": "rules",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Loop Me",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 2.5,
+      "manifest_path": ".agents/skills/catalog/loop-me/SKILL.md"
+    },
+    {
+      "skill_id": "migrate-to-shoehorn",
+      "name": "Migrate Tests to @total-typescript/shoehorn",
+      "version": "1.0.0",
+      "tier": "extended",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "shoehorn",
+        "migrate to shoehorn",
+        "as test assertion"
+      ],
+      "domain": "code",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Migrate to Shoehorn",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "tsx",
+      "token_budget_pct": 2,
+      "manifest_path": ".agents/skills/catalog/migrate-to-shoehorn/SKILL.md"
+    },
+    {
+      "skill_id": "prototype",
+      "name": "Throwaway Prototype",
+      "version": "1.0.0",
+      "tier": "extended",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "prototype",
+        "throwaway",
+        "spike"
+      ],
+      "domain": "code",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Prototype",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "tsx",
+      "token_budget_pct": 3.5,
+      "manifest_path": ".agents/skills/catalog/prototype/SKILL.md"
+    },
+    {
+      "skill_id": "research",
+      "name": "Primary-Source Research → Markdown",
+      "version": "1.0.0",
+      "tier": "extended",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "research",
+        "primary source",
+        "investigate"
+      ],
+      "domain": "docs",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Research",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 3,
+      "manifest_path": ".agents/skills/catalog/research/SKILL.md"
+    },
+    {
+      "skill_id": "resolving-merge-conflicts",
+      "name": "Resolve Git Merge / Rebase Conflict",
+      "version": "1.0.0",
+      "tier": "extended",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "merge conflict",
+        "rebase conflict",
+        "resolve conflict"
+      ],
+      "domain": "ops",
+      "owner": "Antigravity IDE",
+      "status": "active",
+      "source": {
+        "origin": "Claude Code Skills Catalog"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 1.5,
+      "manifest_path": ".agents/skills/catalog/resolving-merge-conflicts/SKILL.md"
+    },
+    {
+      "skill_id": "retro",
+      "name": "Coding Session Retrospective",
+      "version": "1.0.0",
+      "tier": "extended",
+      "trigger_protocol": "explicit-invocation",
+      "trigger_keywords": [
+        "retro",
+        "retrospective"
+      ],
+      "domain": "docs",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Retro",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 2,
+      "manifest_path": ".agents/skills/catalog/retro/SKILL.md"
+    },
+    {
+      "skill_id": "setup-matt-pocock-skills",
+      "name": "One-Time Repo Setup for Matt Pocock Skills",
+      "version": "1.0.0",
+      "tier": "lazy",
+      "trigger_protocol": "explicit-invocation",
+      "trigger_keywords": [
+        "setup matt pocock",
+        "issue tracker setup",
+        "triage labels"
+      ],
+      "domain": "ops",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Setup",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 4,
+      "manifest_path": ".agents/skills/catalog/setup-matt-pocock-skills/SKILL.md"
+    },
+    {
+      "skill_id": "setup-pre-commit",
+      "name": "Husky + lint-staged Pre-Commit Hooks",
+      "version": "1.0.0",
+      "tier": "extended",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "setup pre-commit",
+        "husky",
+        "lint-staged"
+      ],
+      "domain": "ops",
+      "owner": "Antigravity IDE",
+      "status": "active",
+      "source": {
+        "origin": "Claude Code Skills Catalog"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 2,
+      "manifest_path": ".agents/skills/catalog/setup-pre-commit/SKILL.md"
+    },
+    {
+      "skill_id": "setup-ts-deep-modules",
+      "name": "Wire dependency-cruiser for TS Deep Modules",
+      "version": "1.0.0",
+      "tier": "lazy",
+      "trigger_protocol": "explicit-invocation",
+      "trigger_keywords": [
+        "setup deep modules",
+        "dependency cruiser",
+        "ts deep module"
+      ],
+      "domain": "code",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Setup TS Deep Modules",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 3,
+      "manifest_path": ".agents/skills/catalog/setup-ts-deep-modules/SKILL.md"
+    },
+    {
+      "skill_id": "tdd",
+      "name": "Test-Driven Development (Red-Green-Refactor)",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "tdd",
+        "test driven",
+        "red green refactor",
+        "write tests first"
+      ],
+      "domain": "code",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — TDD",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "tsx",
+      "token_budget_pct": 5,
+      "manifest_path": ".agents/skills/catalog/tdd/SKILL.md"
+    },
+    {
+      "skill_id": "to-questionnaire",
+      "name": "Decision → Questionnaire",
+      "version": "1.0.0",
+      "tier": "extended",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "questionnaire",
+        "ask someone",
+        "decision to questions"
+      ],
+      "domain": "docs",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — To Questionnaire",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 2,
+      "manifest_path": ".agents/skills/catalog/to-questionnaire/SKILL.md"
+    },
+    {
+      "skill_id": "to-spec",
+      "name": "Conversation → Spec",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "explicit-invocation",
+      "trigger_keywords": [
+        "to spec",
+        "write spec",
+        "publish spec"
+      ],
+      "domain": "docs",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — To Spec",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 4,
+      "manifest_path": ".agents/skills/catalog/to-spec/SKILL.md"
+    },
+    {
+      "skill_id": "to-tickets",
+      "name": "Plan → Tracer-Bullet Tickets",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "explicit-invocation",
+      "trigger_keywords": [
+        "to tickets",
+        "break into tickets",
+        "tracer bullets"
+      ],
+      "domain": "docs",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — To Tickets",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 4,
+      "manifest_path": ".agents/skills/catalog/to-tickets/SKILL.md"
+    },
+    {
+      "skill_id": "triage",
+      "name": "Issue / PR Triage State Machine",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "explicit-invocation",
+      "trigger_keywords": [
+        "triage",
+        "categorise issue",
+        "agent brief"
+      ],
+      "domain": "rules",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Triage",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 3.5,
+      "manifest_path": ".agents/skills/catalog/triage/SKILL.md"
+    },
+    {
+      "skill_id": "wait-what",
+      "name": "Stop. Re-pitch.",
+      "version": "1.0.0",
+      "tier": "extended",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "wait what",
+        "re pitch",
+        "didn't land"
+      ],
+      "domain": "rules",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Wait What",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 0.5,
+      "manifest_path": ".agents/skills/catalog/wait-what/SKILL.md"
+    },
+    {
+      "skill_id": "wayfinder",
+      "name": "Huge Work Plan → Decision-Ticket Map",
+      "version": "1.0.0",
+      "tier": "extended",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "wayfinder",
+        "huge plan",
+        "decision tickets"
+      ],
+      "domain": "docs",
+      "owner": "Matt Pocock (Total TypeScript)",
+      "status": "active",
+      "source": {
+        "origin": "Matt Pocock — Wayfinder",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 3,
+      "manifest_path": ".agents/skills/catalog/wayfinder/SKILL.md"
+    },
+    {
+      "skill_id": "wizard",
+      "name": "Interactive Bash Wizard for Human Steps",
+      "version": "1.0.0",
+      "tier": "extended",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "wizard",
+        "interactive bash",
+        "provision step by step"
+      ],
+      "domain": "ops",
+      "owner": "Antigravity IDE",
+      "status": "active",
+      "source": {
+        "origin": "Claude Code Skills Catalog"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 2,
+      "manifest_path": ".agents/skills/catalog/wizard/SKILL.md"
+    },
+    {
+      "skill_id": "writing-for-agents",
+      "name": "Author Skills / AGENTS.md / CLAUDE.md",
+      "version": "1.0.0",
+      "tier": "core",
+      "trigger_protocol": "trigger-phrase-match",
+      "trigger_keywords": [
+        "writing for agents",
+        "skill mechanics",
+        "agents.md"
+      ],
+      "domain": "docs",
+      "owner": "Antigravity IDE",
+      "status": "active",
+      "source": {
+        "origin": "Claude Code Skills Catalog"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 2,
+      "manifest_path": ".agents/skills/catalog/writing-for-agents/SKILL.md"
+    },
+    {
+      "skill_id": "security-hardening",
+      "name": "Security Hardening — Addy Osmani Audit + OWASP Rules",
+      "version": "1.0.0",
+      "tier": "core",
+      "auto_invoke": true,
+      "trigger_protocol": "codebase-evidence",
+      "trigger_keywords": [
+        "security audit",
+        "owasp",
+        "addy osmani security",
+        "multi-tenant isolation",
+        "tenant leak",
+        "rls",
+        "firebase rules",
+        "zod boundary",
+        "input fuzzing",
+        "pii masking",
+        "security review",
+        "vulnerability",
+        "xss",
+        "csrf",
+        "ssrf",
+        "hardening"
+      ],
+      "domain": "pentest",
+      "owner": "Rules Gem (CodeSentry) + Addy Osmani",
+      "status": "active",
+      "source": {
+        "origin": "Addy Osmani — Modern JavaScript Security + OWASP Top 10 (2021)",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "report",
+      "token_budget_pct": 6,
+      "manifest_path": ".agents/skills/catalog/security-hardening/SKILL.md"
+    },
+    {
+      "skill_id": "gcloud-cli",
+      "name": "Google Cloud CLI — Safety, IAM, & Config-Drift Guards",
+      "version": "1.0.0",
+      "tier": "core",
+      "auto_invoke": true,
+      "trigger_protocol": "codebase-evidence",
+      "trigger_keywords": [
+        "gcloud",
+        "google cloud",
+        "iam",
+        "apphosting",
+        "firebase deploy",
+        "firestore rules deploy",
+        "service account",
+        "workload identity",
+        "cloud run",
+        "gcp project",
+        "billing",
+        "config drift",
+        "sysadmin",
+        "provision",
+        "firebase emulators",
+        "iam policy"
+      ],
+      "domain": "ops",
+      "owner": "Rules Gem (CodeSentry) + Google Cloud",
+      "status": "active",
+      "source": {
+        "origin": "Google Cloud gcloud CLI reference + Firebase App Hosting IAM docs",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 5,
+      "manifest_path": ".agents/skills/catalog/gcloud-cli/SKILL.md"
+    },
+    {
+      "skill_id": "styleseed-validator",
+      "name": "StyleSeed Validator — UI Verification & Skin Compliance",
+      "version": "1.0.0",
+      "tier": "core",
+      "auto_invoke": true,
+      "trigger_protocol": "codebase-evidence",
+      "trigger_keywords": [
+        "styleseed",
+        "skin compliance",
+        "design tokens",
+        "token sovereignty",
+        "hex ban",
+        "4px grid",
+        "geometric fidelity",
+        "tailwind tokens",
+        "design.md",
+        "spacing",
+        "sizing",
+        "color",
+        "typography",
+        "visual review",
+        "responsive layout",
+        "mobile-first",
+        "breakpoint",
+        "style drift",
+        "palette purge",
+        "design audit"
+      ],
+      "domain": "design",
+      "owner": "Rules Gem (CodeSentry) + Design Gem",
+      "status": "active",
+      "source": {
+        "origin": "docs/DESIGN.md (sole SoT since 2026-09-14) + Design Gem persona brief",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "report",
+      "token_budget_pct": 4.5,
+      "manifest_path": ".agents/skills/catalog/styleseed-validator/SKILL.md"
+    },
+    {
+      "skill_id": "webperf",
+      "name": "Web Performance — Core Web Vitals & Bundle Profiling",
+      "version": "1.0.0",
+      "tier": "core",
+      "auto_invoke": false,
+      "disable_model_invocation": true,
+      "trigger_protocol": "user-command",
+      "trigger_keywords": [
+        "core web vitals",
+        "cwv",
+        "lcp",
+        "inp",
+        "cls",
+        "ttfb",
+        "fcp",
+        "bundle size",
+        "bundle analyzer",
+        "web vitals",
+        "performance budget",
+        "perf budget",
+        "page speed",
+        "lighthouse",
+        "@skill:webperf"
+      ],
+      "domain": "code",
+      "owner": "Rules Gem (CodeSentry) + 07-vitest-ai",
+      "status": "active",
+      "source": {
+        "origin": "Google Core Web Vitals spec + Web Vitals Chrome API + Next.js Bundle Analyzer",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "report",
+      "token_budget_pct": 4,
+      "manifest_path": ".agents/skills/catalog/webperf/SKILL.md"
+    },
+    {
+      "skill_id": "frontend-a11y",
+      "name": "Frontend Accessibility — WCAG 2.1 AA Audit",
+      "version": "1.0.0",
+      "tier": "core",
+      "auto_invoke": false,
+      "disable_model_invocation": true,
+      "trigger_protocol": "user-command",
+      "trigger_keywords": [
+        "a11y",
+        "accessibility",
+        "wcag",
+        "wcag 2.1",
+        "wcag aa",
+        "aria",
+        "wai-aria",
+        "axe",
+        "axe-core",
+        "screen reader",
+        "keyboard nav",
+        "focus order",
+        "color contrast",
+        "alt text",
+        "semantic html",
+        "landmark roles",
+        "@skill:frontend-a11y"
+      ],
+      "domain": "design",
+      "owner": "Rules Gem (CodeSentry) + 03-design-ai",
+      "status": "active",
+      "source": {
+        "origin": "W3C WCAG 2.1 AA + WAI-ARIA Authoring Practices + axe-core rule set",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "report",
+      "token_budget_pct": 4.5,
+      "manifest_path": ".agents/skills/catalog/frontend-a11y/SKILL.md"
+    },
+    {
+      "skill_id": "styleseed-studio",
+      "name": "StyleSeed Studio — Skin Manager & Visual Layout Generator",
+      "version": "1.0.0",
+      "tier": "core",
+      "auto_invoke": false,
+      "disable_model_invocation": true,
+      "trigger_protocol": "user-command",
+      "trigger_keywords": [
+        "styleseed studio",
+        "skin manager",
+        "skin catalogue",
+        "theme builder",
+        "palette generator",
+        "design tokens generator",
+        "token generator",
+        "layout generator",
+        "visual layout",
+        "skin switcher",
+        "dark mode tokens",
+        "theme switcher",
+        "design system generator",
+        "component skin",
+        "@skill:styleseed-studio"
+      ],
+      "domain": "design",
+      "owner": "Rules Gem (CodeSentry) + 03-design-ai",
+      "status": "active",
+      "source": {
+        "origin": "docs/DESIGN.md (sole SoT since 2026-09-14) + Design Gem persona brief",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "tsx",
+      "token_budget_pct": 5.5,
+      "manifest_path": ".agents/skills/catalog/styleseed-studio/SKILL.md"
+    },
+    {
+      "skill_id": "firebase-architect",
+      "name": "Firebase Architect — Firestore Rules & Auth Security Schemas",
+      "version": "1.0.0",
+      "tier": "core",
+      "auto_invoke": false,
+      "trigger_protocol": "persona-tether",
+      "trigger_keywords": [
+        "firestore rules",
+        "firestore.rules",
+        "firebase auth",
+        "firebase security",
+        "identity platform",
+        "custom claims",
+        "auth schema",
+        "zod schema evolution",
+        "tenant isolation firestore",
+        "firestore composite index",
+        "security rules match",
+        "request.auth.token",
+        "business_id claim",
+        "@skill:firebase-architect"
+      ],
+      "domain": "ops",
+      "owner": "Rules Gem (CodeSentry) + sysadmin-gem",
+      "status": "active",
+      "source": {
+        "origin": "Firebase Firestore Security Rules + Firebase Auth Identity Platform + Zod schema-evolution laws",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "report",
+      "token_budget_pct": 5.5,
+      "manifest_path": ".agents/skills/catalog/firebase-architect/SKILL.md"
+    },
+    {
+      "skill_id": "gcp-serverless-architecture",
+      "name": "GCP Serverless Architecture — IAM & Deployment Boundaries",
+      "version": "1.0.0",
+      "tier": "core",
+      "auto_invoke": false,
+      "trigger_protocol": "persona-tether",
+      "trigger_keywords": [
+        "iam policy",
+        "iam conditions",
+        "service account",
+        "workload identity",
+        "apphosting",
+        "app hosting yaml",
+        "cloud functions gen 2",
+        "cloud run",
+        "deployment boundary",
+        "least privilege",
+        "iam role binding",
+        "iam principal",
+        "iam audit",
+        "@skill:gcp-serverless-architecture"
+      ],
+      "domain": "ops",
+      "owner": "Rules Gem (CodeSentry) + sysadmin-gem",
+      "status": "active",
+      "source": {
+        "origin": "Google Cloud IAM Conditions + Firebase App Hosting + Cloud Functions Gen 2 + OWASP A01/A05",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "report",
+      "token_budget_pct": 5.5,
+      "manifest_path": ".agents/skills/catalog/gcp-serverless-architecture/SKILL.md"
+    },
+    {
+      "skill_id": "styleseed-engine",
+      "name": "StyleSeed Engine — Core Tokens & Layout Tethers",
+      "version": "1.0.0",
+      "tier": "core",
+      "auto_invoke": true,
+      "trigger_protocol": "codebase-evidence",
+      "trigger_keywords": [
+        "styleseed engine",
+        "design engine",
+        "core tokens",
+        "design tokens",
+        "token tether",
+        "layout tether",
+        "sovereign radius",
+        "sovereign card",
+        "token canon",
+        "token authority",
+        "design.md",
+        "tailwind tokens",
+        "design system",
+        "style sovereign",
+        "@skill:styleseed-engine"
+      ],
+      "domain": "design",
+      "owner": "Rules Gem (CodeSentry) + 03-design-ai",
+      "status": "active",
+      "source": {
+        "origin": "docs/DESIGN.md (sole SoT since 2026-09-14) + Design Gem persona brief + Tailwind token semantics",
+        "license": "MIT (notes adapted)"
+      },
+      "output_schema": "report",
+      "token_budget_pct": 6,
+      "manifest_path": ".agents/skills/catalog/styleseed-engine/SKILL.md"
+    },
+    {
+      "skill_id": "archify-diagram-engine",
+      "name": "Archify Interactive Architecture & Sequence Diagram Engine",
+      "description": "Interactive architecture, sequence, workflow, data-flow, and state machine diagram generator. Compiles typed JSON intermediate representations into self-contained interactive HTML artifacts.",
+      "version": "3.2.0",
+      "tier": "extended",
+      "category": "documentation",
+      "trigger_protocol": "user-command",
+      "trigger_keywords": [
+        "generate architecture diagram",
+        "visualize flow",
+        "system map",
+        "sequence diagram",
+        "workflow map"
+      ],
+      "triggers": [
+        "generate architecture diagram",
+        "visualize flow",
+        "system map",
+        "sequence diagram",
+        "workflow map"
+      ],
+      "domain": "docs",
+      "owner": "Rules Gem (CodeSentry) + tt-a1i",
+      "status": "active",
+      "source": {
+        "origin": "https://archify.si (tt-a1i/archify)",
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "node",
+        "npx"
+      ],
+      "output_schema": "report",
+      "token_budget_pct": 5,
+      "manifest_path": ".agents/skills/catalog/archify/SKILL.md",
+      "tags": [
+        "architecture",
+        "diagrams",
+        "sequence",
+        "workflow",
+        "interactive",
+        "html"
+      ],
+      "last_updated": "2026-11-01"
+    },
+    {
+      "skill_id": "cloudflare-security-audit",
+      "name": "Cloudflare Security Audit Gatekeeper",
+      "description": "Gatekeeper security guidance and vulnerability audit engine (replaces 05-pentest-ai). Enforces source-first security reviews, demonstrable proof of impact, and outputs structured audit reports to docs/security/audits/.",
+      "version": "1.0.0",
+      "tier": "extended",
+      "category": "security",
+      "trigger_protocol": "user-command",
+      "trigger_keywords": [
+        "security audit",
+        "pentest",
+        "vulnerability review",
+        "trust boundary",
+        "security gatekeeper",
+        "audit security"
+      ],
+      "triggers": [
+        "security audit",
+        "pentest",
+        "vulnerability review",
+        "trust boundary",
+        "security gatekeeper",
+        "audit security"
+      ],
+      "domain": "pentest",
+      "owner": "Cloudflare + CodeSentry Judiciary",
+      "status": "active",
+      "source": {
+        "origin": "https://github.com/cloudflare/security-audit-skill",
+        "license": "MIT"
+      },
+      "dependencies": [
+        "node",
+        "npx"
+      ],
+      "output_schema": "report",
+      "token_budget_pct": 10,
+      "manifest_path": ".agents/skills/catalog/security-audit/SKILL.md",
+      "tags": [
+        "security",
+        "pentest",
+        "audit",
+        "cloudflare",
+        "gatekeeper"
+      ],
+      "last_updated": "2026-11-01"
+    },
+    {
+      "skill_id": "system-architect-scoper",
+      "name": "Lead Systems Architect & Scoping Partner",
+      "description": "Lead Systems Architect & Interactive Thinking Partner (@architect). Scopes features through a 4-stage operational protocol: Context Ingestion, Market Probe, Socratic Grill Session, and Binary Epic Synthesis.",
+      "version": "2.1.0",
+      "tier": "core",
+      "category": "architecture",
+      "trigger_protocol": "persona-tether",
+      "trigger_keywords": [
+        "scope epic",
+        "new feature",
+        "architect",
+        "grill session",
+        "stack decision"
+      ],
+      "triggers": [
+        "scope epic",
+        "new feature",
+        "architect",
+        "grill session",
+        "stack decision"
+      ],
+      "domain": "code",
+      "owner": "System Architect (AGem)",
+      "status": "active",
+      "source": {
+        "origin": "CodeSentry Sovereign Governance Engine",
+        "license": "UNLICENSED"
+      },
+      "output_schema": "markdown",
+      "token_budget_pct": 15,
+      "manifest_path": ".agents/skills/catalog/architect/SKILL.md",
+      "tags": [
+        "architecture",
+        "scoper",
+        "binary-epic",
+        "dispatch",
+        "grill-session",
+        "stack-decision"
+      ],
+      "last_updated": "2026-11-02"
+    }
+  ],
+  "summary": {
+    "total_skills": 48,
+    "active_skills": 48,
+    "archived_skills": 0,
+    "by_tier": {
+      "core": 30,
+      "extended": 16,
+      "lazy": 2
+    },
+    "by_domain": {
+      "rules": 10,
+      "code": 12,
+      "ops": 9,
+      "docs": 11,
+      "pentest": 2,
+      "design": 4,
+      "constants": 0
+    },
+    "by_owner": {
+      "Rules Gatekeeper (CodeSentry)": 1,
+      "Scribe (Docs AI)": 1,
+      "System Architect (AGem)": 2,
+      "Rules Gem (CodeSentry) + 08-docs-ai": 1,
+      "Matt Pocock (Total TypeScript)": 26,
+      "Antigravity IDE": 6,
+      "Rules Gem (CodeSentry) + Addy Osmani": 1,
+      "Rules Gem (CodeSentry) + Google Cloud": 1,
+      "Rules Gem (CodeSentry) + Design Gem": 1,
+      "Rules Gem (CodeSentry) + 07-vitest-ai": 1,
+      "Rules Gem (CodeSentry) + 03-design-ai": 3,
+      "Rules Gem (CodeSentry) + sysadmin-gem": 2,
+      "Rules Gem (CodeSentry) + tt-a1i": 1,
+      "Cloudflare + CodeSentry Judiciary": 1
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "skill_id": "cloudflare-security-audit",
+  "name": "Cloudflare Security Audit Gatekeeper",
+  "description": "Gatekeeper security guidance and vulnerability audit engine (replaces 05-pentest-ai). Enforces source-first security reviews, demonstrable proof of impact, and outputs structured audit reports to docs/security/audits/.",
+  "version": "1.0.0",
+  "tier": "extended",
+  "category": "security",
+  "trigger_protocol": "user-command",
+  "trigger_keywords": [
+    "security audit",
+    "pentest",
+    "vulnerability review",
+    "trust boundary",
+    "security gatekeeper",
+    "audit security"
+  ],
+  "triggers": [
+    "security audit",
+    "pentest",
+    "vulnerability review",
+    "trust boundary",
+    "security gatekeeper",
+    "audit security"
+  ],
+  "domain": "pentest",
+  "owner": "Cloudflare + CodeSentry Judiciary",
+  "status": "active",
+  "source": {
+    "origin": "https://github.com/cloudflare/security-audit-skill",
+    "license": "MIT"
+  },
+  "dependencies": [
+    "node",
+    "npx"
+  ],
+  "output_schema": "report",
+  "token_budget_pct": 10.0,
+  "manifest_path": ".agents/skills/catalog/security-audit/SKILL.md",
+  "tags": [
+    "security",
+    "pentest",
+    "audit",
+    "cloudflare",
+    "gatekeeper"
+  ],
+  "last_updated": "2026-11-01"
+}
+

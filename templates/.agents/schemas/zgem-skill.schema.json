@@ -1,0 +1,191 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zgem.local/schemas/skills/zgem-skill.schema.json",
+  "title": "ZGem Skill Manifest",
+  "description": "JSON Schema draft-07 contract for ZGem lazy-loaded skill manifests. Validates the shape of every catalogued skill entry under .cline/skills/catalog/<skill-id>/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill_id",
+    "name",
+    "version",
+    "tier",
+    "trigger_protocol",
+    "trigger_keywords",
+    "domain",
+    "owner",
+    "status",
+    "source",
+    "output_schema",
+    "token_budget_pct",
+    "manifest_path"
+  ],
+  "properties": {
+    "skill_id": {
+      "description": "Stable kebab-case identifier (e.g. 'ts-strict-typesafety'). Must be unique across the catalog. Must match the parent folder name under .cline/skills/catalog/<skill-id>/.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "name": {
+      "description": "Human-readable display name for the skill.",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "description": {
+      "description": "Functional description of the skill role and responsibilities.",
+      "type": "string",
+      "maxLength": 500
+    },
+    "version": {
+      "description": "Semver version string (MAJOR.MINOR.PATCH).",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[a-zA-Z0-9.]+)?$"
+    },
+    "tier": {
+      "description": "3-tier loading classification per the Skills Manual §2.",
+      "type": "string",
+      "enum": ["core", "extended", "lazy"]
+    },
+    "trigger_protocol": {
+      "description": "Activation protocol that causes ZGem to load this skill.",
+      "type": "string",
+      "enum": [
+        "explicit-invocation",
+        "trigger-phrase-match",
+        "codebase-evidence",
+        "manual-invocation",
+        "user-command",
+        "persona-tether"
+      ]
+    },
+    "trigger_keywords": {
+      "description": "Trigger phrases that activate this skill (lowercased, comma-safe). Used by the trigger-phrase-match protocol.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 60
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "domain": {
+      "description": "Council of Gems jurisdiction this skill operates within.",
+      "type": "string",
+      "enum": ["rules", "code", "design", "constants", "pentest", "ops", "docs"]
+    },
+    "category": {
+      "description": "Classification category for the skill.",
+      "type": "string"
+    },
+    "triggers": {
+      "description": "Alternative alias for trigger_keywords.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "owner": {
+      "description": "Author / authority persona responsible for the skill (Colin or named Gem).",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60
+    },
+    "status": {
+      "description": "Lifecycle status of the skill.",
+      "type": "string",
+      "enum": ["active", "draft", "deprecated", "experimental", "archived"]
+    },
+    "source": {
+      "description": "Provenance reference (external authority, internal Gem, etc.).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin"],
+      "properties": {
+        "origin": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "license": {
+          "type": "string",
+          "maxLength": 60
+        }
+      }
+    },
+    "output_schema": {
+      "description": "Shape of artifacts the skill emits when invoked.",
+      "type": "string",
+      "enum": ["markdown", "json", "tsx", "yaml", "diff", "report", "text"]
+    },
+    "token_budget_pct": {
+      "description": "Maximum percentage of session token quota this skill may consume. Enforces the 20% Circuit Breaker Law (.clinerules §2).",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 20.0
+    },
+    "manifest_path": {
+      "description": "Relative POSIX path to the skill's human-readable manifest under .agents/skills/ (or .cline/skills/ for legacy compat).",
+      "type": "string",
+      "pattern": "^(\\.agents|\\.cline)/skills/.+"
+    },
+    "dependencies": {
+      "description": "Optional list of other skill_ids this skill depends on.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "preconditions": {
+      "description": "Optional preconditions that must be true before the skill may be loaded.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
+    "anti_patterns": {
+      "description": "Optional list of rationalizations that must NOT be used to justify loading the skill (anti-rationalization discipline).",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
+    "vault_link": {
+      "description": "Optional relative path to the human-readable manifest under .cline/skills/catalog/.",
+      "type": "string",
+      "pattern": "^\\.cline/skills/catalog/.+\\.md$"
+    },
+    "last_updated": {
+      "description": "ISO 8601 date (YYYY-MM-DD) the skill was last modified.",
+      "type": "string",
+      "format": "date"
+    },
+    "tags": {
+      "description": "Optional discovery tags.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40
+      },
+      "uniqueItems": true
+    },
+    "auto_invoke": {
+      "description": "Optional boolean — when true, ZGem loads this skill automatically at session boot (Tier 1 gap-skill convention; supplements tier='core'). Subject to 20% Circuit Breaker aggregate.",
+      "type": "boolean"
+    },
+    "disable_model_invocation": {
+      "description": "Optional boolean — when true, ZGem will NOT auto-suggest or auto-invoke this skill from model-side heuristics; the skill is reachable ONLY via explicit user command (Tier 2 user-invoked convention). Default false.",
+      "type": "boolean"
+    }
+  }
+}

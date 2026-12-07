@@ -1,0 +1,55 @@
+{
+  "name": "@epicscrum/codesentry",
+  "version": "3.0.0",
+  "description": "CodeSentry Core Engine — Managed-Block Governance, Skill Harness & App-Agnostic Static Analysis (9 Quality Pillars)",
+  "type": "module",
+  "bin": {
+    "codesentry": "./bin/cli.mjs"
+  },
+  "main": "./codesentry/index.mjs",
+  "exports": {
+    ".": "./codesentry/index.mjs",
+    "./rules": "./codesentry/rules/index.mjs",
+    "./scanner": "./codesentry/src/core/scanner.mjs",
+    "./rule-utils": "./codesentry/src/core/rule-utils.mjs",
+    "./config": "./codesentry/config/codesentry.config.mjs",
+    "./managed-block": "./codesentry/src/core/managed-block.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "codesentry",
+    "!codesentry/tests",
+    "templates",
+    "README.md"
+  ],
+  "scripts": {
+    "sync": "node ./bin/cli.mjs sync",
+    "scan": "node ./bin/cli.mjs scan",
+    "health": "node ./bin/cli.mjs health --strict",
+    "test": "node --test \"codesentry/tests/*.test.mjs\"",
+    "prepublishOnly": "npm run health && npm test"
+  },
+  "dependencies": {
+    "fs-extra": "^11.2.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "epicscrum",
+    "codesentry",
+    "governance",
+    "static-analysis",
+    "9-pillars"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/epicscrum/codesentry.git"
+  },
+  "author": "Colin Cullis",
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,36 @@
+{
+  "skill_id": "architect-scoper",
+  "name": "System Architect (Scoper)",
+  "description": "Architectural scoping role authoring v2.0.0 binary epics, staging .agent-relay/DISPATCH.json state machine buffers, isolating worktree boundaries, and configuring allowed_files blast radiuses.",
+  "version": "2.0.0",
+  "tier": "core",
+  "trigger_protocol": "persona-tether",
+  "trigger_keywords": [
+    "architect",
+    "scoper",
+    "binary-epic",
+    "dispatch",
+    "worktree-scoping",
+    "allowed-files",
+    "system-design"
+  ],
+  "domain": "code",
+  "owner": "System Architect (AGem)",
+  "status": "active",
+  "source": {
+    "origin": "CodeSentry Two-Part Loop Foundry",
+    "license": "UNLICENSED"
+  },
+  "output_schema": "json",
+  "token_budget_pct": 15.0,
+  "manifest_path": ".agents/skills/architect.json",
+  "tags": [
+    "architect",
+    "scoper",
+    "dispatch",
+    "worktree",
+    "epic"
+  ],
+  "last_updated": "2026-11-01"
+}
+

@@ -1,0 +1,37 @@
+{
+  "skill_id": "docs-scribe",
+  "name": "Scribe (Documentation Engine)",
+  "description": "Documentation role maintaining Diátaxis alignment across tutorials, how-to runbooks, reference docs, and architectural explanations in lockstep with codebase mutations.",
+  "version": "2.0.0",
+  "tier": "core",
+  "trigger_protocol": "persona-tether",
+  "trigger_keywords": [
+    "docs",
+    "scribe",
+    "diataxis",
+    "how-to",
+    "reference",
+    "tutorial",
+    "explanation",
+    "documentation"
+  ],
+  "domain": "docs",
+  "owner": "Scribe (Docs AI)",
+  "status": "active",
+  "source": {
+    "origin": "Diátaxis Documentation Framework",
+    "license": "UNLICENSED"
+  },
+  "output_schema": "markdown",
+  "token_budget_pct": 10.0,
+  "manifest_path": ".agents/skills/docs.json",
+  "tags": [
+    "docs",
+    "scribe",
+    "diataxis",
+    "runbook",
+    "reference"
+  ],
+  "last_updated": "2026-11-01"
+}
+

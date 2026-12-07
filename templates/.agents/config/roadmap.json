@@ -1,0 +1,26 @@
+{
+  "project_owner": "ColinCullis",
+  "project_number": null,
+  "project_title": null,
+  "default_views": ["Kanban", "Impact vs Effort", "Sprint Cadence"],
+  "paths": {
+    "changelog_tech": "CHANGELOG.md",
+    "changelog_user": "src/content/changelog/user-changelog.json",
+    "epics_dir": ".agents/docs/epics",
+    "epics_index": ".agents/docs/epics/00-EPIC-index.md",
+    "dispatch_file": ".agent-relay/DISPATCH.json",
+    "reference_docs": "docs/reference"
+  },
+  "fields": {
+    "status": "Status",
+    "impact": "Impact",
+    "effort": "Effort",
+    "epic_id": "Epic ID",
+    "assigned_agent": "Assigned Agent"
+  },
+  "cadence": {
+    "feature_loops": 3,
+    "audit_loop_cadence": 4,
+    "audit_epic_pattern": "EPIC-AUDIT-*"
+  }
+}

@@ -1,0 +1,153 @@
+﻿{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://paymentsza.github.io/Invoice-Creator/schemas/gem-builder-handoff.schema.json",
+  "title": "Gem Builder Handoff Contract",
+  "description": "Validates inbound tool/skill/env requests from external AI agents (Gem Builder persona) per AGENTS.md Â§6. Version: v1.0.0. Last Updated: 2026-09-11.",
+  "version": "v1.0.0",
+  "lastUpdated": "2026-09-11",
+  "type": "object",
+  "required": ["request_type", "name"],
+  "additionalProperties": false,
+  "properties": {
+    "request_type": {
+      "type": "string",
+      "enum": ["tool", "skill", "env"],
+      "description": "Discriminator    determines which payload schema applies."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 64,
+      "description": "kebab-case identifier. Same name MUST be used for the file basename when a tool is requested (e.g., `orchestrate-fixture.ts`)."
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": ["code", "design", "rules", "pentest"],
+      "description": "Which Gem persona owns the artefact. Required when `request_type` is `tool` or `skill`; ignored when `env`."
+    },
+    "allowed_commands": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9 ./_-]+$"
+      },
+      "minItems": 0,
+      "maxItems": 16,
+      "description": "Whitelist of node/python/shell commands this tool may invoke. Empty array means no subprocess execution."
+    },
+    "escape_policy": {
+      "type": "string",
+      "enum": ["read-only", "mutate-with-confirmation", "autonomous"],
+      "description": "Determines whether the tool can write files. `read-only` is safest; `autonomous` requires explicit Colin authorization."
+    },
+    "blast_radius": {
+      "type": "string",
+      "pattern": "^[^\\0]+$",
+      "description": "Glob describing the file pattern(s) this tool is permitted to touch. e.g., `src/lib/**` or `scripts/**`."
+    },
+    "rollback_command": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Exact shell command Colin can run to revert the tool's changes. e.g., `git restore --staged . && git checkout -- .`"
+    },
+    "trigger_keywords": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "maxItems": 32,
+      "description": "Required when `request_type` is `skill`. Phrases    when user prompt matches one, ZGem lazy-loads the skill manifest."
+    },
+    "output_schema": {
+      "type": "string",
+      "enum": ["json", "markdown", "tsx", "shell"],
+      "description": "Shape of the skill's primary output. Required when `request_type` is `skill`."
+    },
+    "vault_link": {
+      "type": "string",
+      "pattern": "^\\.cline/skills/[a-z0-9-]+\\.md$",
+      "description": "Repo-relative path to the skill manifest. Required when `request_type` is `skill`."
+    },
+    "diff_summary": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 240,
+      "description": "Required when `request_type` is `env`. Short summary of the proposed environment change."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "request_type": { "const": "tool" } } },
+      "then": {
+        "required": [
+          "jurisdiction",
+          "allowed_commands",
+          "blast_radius",
+          "rollback_command"
+        ],
+        "properties": {
+          "trigger_keywords": false,
+          "output_schema": false,
+          "vault_link": false,
+          "diff_summary": false
+        }
+      }
+    },
+    {
+      "if": { "properties": { "request_type": { "const": "skill" } } },
+      "then": {
+        "required": [
+          "jurisdiction",
+          "trigger_keywords",
+          "output_schema",
+          "vault_link"
+        ],
+        "properties": {
+          "allowed_commands": false,
+          "blast_radius": false,
+          "rollback_command": false,
+          "diff_summary": false
+        }
+      }
+    },
+    {
+      "if": { "properties": { "request_type": { "const": "env" } } },
+      "then": {
+        "required": ["diff_summary", "blast_radius", "rollback_command"],
+        "properties": {
+          "jurisdiction": false,
+          "trigger_keywords": false,
+          "output_schema": false,
+          "vault_link": false,
+          "allowed_commands": false
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "request_type": "tool",
+      "name": "orchestrate-fixture",
+      "jurisdiction": "rules",
+      "allowed_commands": ["node scripts/audit-document-numbers.ts"],
+      "escape_policy": "mutate-with-confirmation",
+      "blast_radius": "src/tests/fixtures/**",
+      "rollback_command": "git restore --staged . && git checkout -- ."
+    },
+    {
+      "request_type": "skill",
+      "name": "lesson-vault-generator",
+      "jurisdiction": "rules",
+      "trigger_keywords": ["add a lesson to the vault", "create vault entry"],
+      "output_schema": "markdown",
+      "vault_link": ".cline/skills/lesson-vault.md"
+    },
+    {
+      "request_type": "env",
+      "name": "ripgrep-jq-zstd",
+      "diff_summary": "Add ripgrep + jq + zstd to .idx/dev.nix for Lesson L56 + Subtask D1",
+      "blast_radius": ".idx/dev.nix",
+      "rollback_command": "git restore .idx/dev.nix"
+    }
+  ]
+}

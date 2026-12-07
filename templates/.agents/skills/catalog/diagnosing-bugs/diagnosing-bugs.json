@@ -1,0 +1,50 @@
+{
+  "skill_id": "diagnosing-bugs",
+  "name": "6-Phase Defect Triage Loop (Diagnosing Bugs)",
+  "description": "Structured 6-phase defect triage loop for hard bugs and performance regressions, integrated into the 80/20 maintenance cadence (Sprint Loop 4).",
+  "version": "2.0.0",
+  "tier": "core",
+  "category": "debugging",
+  "trigger_protocol": "trigger-phrase-match",
+  "trigger_keywords": [
+    "diagnose",
+    "debug this",
+    "bug",
+    "defect triage",
+    "performance regression",
+    "slow",
+    "failing test"
+  ],
+  "triggers": [
+    "diagnose",
+    "debug this",
+    "bug",
+    "defect triage",
+    "performance regression",
+    "slow",
+    "failing test"
+  ],
+  "domain": "code",
+  "owner": "Matt Pocock (Total TypeScript)",
+  "status": "active",
+  "source": {
+    "origin": "Matt Pocock — Diagnosing Bugs (mattpocock/skills)",
+    "license": "MIT"
+  },
+  "dependencies": [
+    "node",
+    "npx"
+  ],
+  "output_schema": "markdown",
+  "token_budget_pct": 5.0,
+  "manifest_path": ".agents/skills/catalog/diagnosing-bugs/SKILL.md",
+  "tags": [
+    "debugging",
+    "triage",
+    "reproduction",
+    "maintenance",
+    "defect"
+  ],
+  "last_updated": "2026-11-01"
+}
+

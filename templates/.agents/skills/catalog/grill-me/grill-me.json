@@ -1,0 +1,48 @@
+{
+  "skill_id": "grill-me",
+  "name": "Pre-Epic Scoping Interview (Grill Me)",
+  "description": "Pre-epic scoping interview to relentlessly grill the human architect on assumptions, design trees, and runtime trade-offs before implementation.",
+  "version": "2.0.0",
+  "tier": "extended",
+  "category": "scoping",
+  "trigger_protocol": "user-command",
+  "trigger_keywords": [
+    "grill me",
+    "interview me",
+    "stress test plan",
+    "scope epic",
+    "pre-epic scoping",
+    "design tree"
+  ],
+  "triggers": [
+    "grill me",
+    "interview me",
+    "stress test plan",
+    "scope epic",
+    "pre-epic scoping",
+    "design tree"
+  ],
+  "domain": "rules",
+  "owner": "Matt Pocock (Total TypeScript)",
+  "status": "active",
+  "source": {
+    "origin": "Matt Pocock — Grill Me (mattpocock/skills)",
+    "license": "MIT"
+  },
+  "dependencies": [
+    "node",
+    "npx"
+  ],
+  "output_schema": "markdown",
+  "token_budget_pct": 5.0,
+  "manifest_path": ".agents/skills/catalog/grill-me/SKILL.md",
+  "tags": [
+    "scoping",
+    "architecture",
+    "interview",
+    "design-tree",
+    "epic"
+  ],
+  "last_updated": "2026-11-01"
+}
+

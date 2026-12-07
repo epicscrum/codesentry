@@ -1,0 +1,47 @@
+{
+  "skill_id": "archify-diagram-engine",
+  "name": "Archify Interactive Architecture & Sequence Diagram Engine",
+  "description": "Interactive architecture, sequence, workflow, data-flow, and state machine diagram generator. Compiles typed JSON intermediate representations into self-contained interactive HTML artifacts.",
+  "version": "3.2.0",
+  "tier": "extended",
+  "category": "documentation",
+  "trigger_protocol": "user-command",
+  "trigger_keywords": [
+    "generate architecture diagram",
+    "visualize flow",
+    "system map",
+    "sequence diagram",
+    "workflow map"
+  ],
+  "triggers": [
+    "generate architecture diagram",
+    "visualize flow",
+    "system map",
+    "sequence diagram",
+    "workflow map"
+  ],
+  "domain": "docs",
+  "owner": "Rules Gem (CodeSentry) + tt-a1i",
+  "status": "active",
+  "source": {
+    "origin": "https://archify.si (tt-a1i/archify)",
+    "license": "Apache-2.0"
+  },
+  "dependencies": [
+    "node",
+    "npx"
+  ],
+  "output_schema": "report",
+  "token_budget_pct": 5.0,
+  "manifest_path": ".agents/skills/catalog/archify/SKILL.md",
+  "tags": [
+    "architecture",
+    "diagrams",
+    "sequence",
+    "workflow",
+    "interactive",
+    "html"
+  ],
+  "last_updated": "2026-11-01"
+}
+
