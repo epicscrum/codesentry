@@ -16,6 +16,10 @@ import { pathToFileURL } from "node:url";
 import AuditContext, { prewarm } from "./core/context.mjs";
 import Reporter from "./core/reporter.mjs";
 import Scanner from "./core/scanner.mjs";
+import {
+  buildAttackSurfaceManifest,
+  writeAttackSurfaceManifest,
+} from "./core/attack-surface.mjs";
 
 export const HELP = `
 CodeSentry — codebase-agnostic static analysis engine
@@ -24,15 +28,17 @@ Usage:
   npx codesentry scan [options]
 
 Options:
-  --root=<dir>         Repo to scan (default: current directory)
-  --config=<file>      Config file (default: <root>/codesentry.config.mjs if present)
-  --domain=<id>        Restrict to one or more domain ids (repeatable)
-  --category=<id>      Restrict to one or more rule categories (repeatable)
-  --report-dir=<dir>   Override output directory (default: .codesentry)
-  --no-write           Run the scan but skip writing report.json
-  --max-warnings=<n>   Also exit 1 when warnings exceed n
-  --quiet              Print only the summary line
-  --help, -h           Show this help text
+  --root=<dir>           Repo to scan (default: current directory)
+  --config=<file>        Config file (default: <root>/codesentry.config.mjs if present)
+  --domain=<id>          Restrict to one or more domain ids (repeatable)
+  --category=<id>        Restrict to one or more rule categories (repeatable)
+  --report-dir=<dir>     Override output directory (default: .codesentry)
+  --manifest             Emit attack-surface-manifest.json in report directory
+  --manifest-path=<file> Emit attack-surface manifest to a custom path
+  --no-write             Run the scan but skip writing report.json
+  --max-warnings=<n>     Also exit 1 when warnings exceed n
+  --quiet                Print only the summary line
+  --help, -h             Show this help text
 
 Categories:
   structure, designSystem, typeSafety, schemas,
@@ -45,6 +51,8 @@ export function parseArgs(argv) {
     domains: [],
     categories: [],
     write: true,
+    manifest: false,
+    manifestPath: undefined,
     help: false,
     quiet: false,
     maxWarnings: null,
@@ -56,11 +64,15 @@ export function parseArgs(argv) {
   for (const arg of argv) {
     if (arg === "--help" || arg === "-h") opts.help = true;
     else if (arg === "--no-write") opts.write = false;
+    else if (arg === "--manifest") opts.manifest = true;
     else if (arg === "--quiet") opts.quiet = true;
     else if (arg.startsWith("--domain=")) value(arg, "--domain=") && opts.domains.push(value(arg, "--domain="));
     else if (arg.startsWith("--category=")) value(arg, "--category=") && opts.categories.push(value(arg, "--category="));
     else if (arg.startsWith("--report-dir=")) opts.reportDir = value(arg, "--report-dir=");
-    else if (arg.startsWith("--root=")) opts.root = value(arg, "--root=");
+    else if (arg.startsWith("--manifest-path=")) {
+      opts.manifest = true;
+      opts.manifestPath = value(arg, "--manifest-path=");
+    } else if (arg.startsWith("--root=")) opts.root = value(arg, "--root=");
     else if (arg.startsWith("--config=")) opts.configPath = value(arg, "--config=");
     else if (arg.startsWith("--max-warnings=")) {
       const n = Number(value(arg, "--max-warnings="));
@@ -136,6 +148,18 @@ export async function run(argv) {
   if (opts.write) {
     const { reportPath } = await reporter.flush();
     process.stdout.write(`[codesentry] report written: ${reportPath}\n`);
+  }
+
+  if (opts.manifest) {
+    const manifest = buildAttackSurfaceManifest(context);
+    const outDir = opts.reportDir
+      ? path.resolve(opts.reportDir)
+      : path.resolve(repoRoot, config.defaults?.reportDir ?? ".codesentry");
+    const targetPath = opts.manifestPath
+      ? path.resolve(opts.manifestPath)
+      : path.join(outDir, "attack-surface-manifest.json");
+    writeAttackSurfaceManifest(manifest, targetPath);
+    process.stdout.write(`[codesentry] attack-surface manifest written: ${targetPath}\n`);
   }
 
   if (bySeverity.error > 0) return 1;

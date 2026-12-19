@@ -14,5 +14,10 @@ export {
   SMOKE_RULES,
 } from "./src/core/scanner.mjs";
 export { appliesTo, ruleOptions, scanLines, isLineComment } from "./src/core/rule-utils.mjs";
+export {
+  buildAttackSurfaceManifest,
+  writeAttackSurfaceManifest,
+  parseRulesMatches,
+} from "./src/core/attack-surface.mjs";
 export { allRules } from "./rules/index.mjs";
 export { CATEGORIES } from "./config/codesentry.config.mjs";
