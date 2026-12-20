@@ -98,17 +98,17 @@ All participating repositories must satisfy the 9 Quality Pillars enforced by Co
 
 ### Option A: Install via Scoped NPM CLI (Consumer Repos)
 
-In an existing application (e.g., `Invoice-Creator`, `BillSplitter`):
+In an existing application:
 
-The package is installed straight from this GitHub repo (it is not published to npm yet):
+The package is published to npm as `@epicscrum/codesentry` (or can be installed from GitHub):
 
 ```bash
-# 1. Add as a development dependency (tracks the main branch)
-npm install -D github:ColinCullis/CodeSentry-Skills
+# 1. Add as a development dependency
+npm install -D @epicscrum/codesentry
 
-#    Pin to a release tag or commit for reproducible installs:
-#    npm install -D github:ColinCullis/CodeSentry-Skills#v2.2.0
-#    Private repo? Use SSH: npm install -D git+ssh://git@github.com/ColinCullis/CodeSentry-Skills.git
+#    Or pin to a release tag on GitHub:
+#    npm install -D github:epicscrum/codesentry#v3.2.0
+#    Private fork? Use SSH: npm install -D git+ssh://git@github.com/<org>/<repo>.git
 
 # 2. One-time bootstrap: .agents/ governance + skills, codesentry.config.mjs,
 #    npm scripts (codesentry:scan / :health / :sync) and .gitignore entry.
@@ -122,7 +122,7 @@ npx codesentry scan
 npx codesentry sync
 ```
 
-To update an installed copy later: `npm update @colin/codesentry` (or re-run the install command with a new `#tag`), then `npx codesentry sync`.
+To update an installed copy later: `npm update @epicscrum/codesentry` (or re-run the install command with a new `#tag`), then `npx codesentry sync`.
 
 See [§3.1](#31-codesentry-engine--rules--configuration) for scan flags, configuration and the rule catalogue.
 
