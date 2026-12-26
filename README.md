@@ -17,7 +17,7 @@ Welcome to the **CodeSentry Core Engine**. This repository provides the project-
 | `AGENTS.md`                   | Universal external AI agent contract (AGem, Claude Code, Cursor, CI/CD)                     |
 | `.agentrules` / `.clinerules` | IDE-level constitution (governance, circuit breaker, editing bounds, C74 ceiling)           |
 | `.agents/`                    | Agent governance ledger (persona briefs, 9 Pillars, lessons vault, portable skills catalog) |
-| `.agent-relay/`               | Physical state machine buffer (`DISPATCH.json`) governing async agent handoffs              |
+| `@epicscrum/agent-framework`  | External package (v2) providing task packets, claims, handoffs, and validation (superseded the legacy `.agent-relay/DISPATCH.json` buffer) |
 | `.vscode/`                    | Hardened VS Code workspace configuration (schemas, settings, tasks, launch hooks)           |
 | `.idx/`                       | Cloud sandbox runtime (Nix manifest, port registry, extension pack)                         |
 | `.husky/pre-commit`           | Automated pre-commit gate (CodeSentry scan + ESLint + `tsc` typecheck chain)                |
@@ -60,19 +60,9 @@ Development across all ecosystem repositories operates as a closed, adversarial 
                      └────────────────────────────────────────┘
 ```
 
-### Physical State Mediation (`.agent-relay/DISPATCH.json`)
+### Physical State Mediation (`@epicscrum/agent-framework` v2)
 
-State does not live in ephemeral chat memory. It is externalized in Git and local filesystem contracts:
-
-```
-[QUEUED] ──(Claude picks up)──► [IN_PROGRESS] ──(Tests pass)──► [READY_FOR_AUDIT]
-                                                                        │
-    ┌───────────────────────────(AGem Audit)────────────────────────────┘
-    ▼                                                                   ▼
-[REVISE_REQUESTED] (Audit Failed)                                 [COMPLETED] (Merged)
-    │                                                                   │
-    └──► (Claude inspects feedback, fixes, resets state)                └──► (Worktree pruned)
-```
+State does not live in ephemeral chat memory. Task packets, claims, handoffs, and validation are externalized via **`@epicscrum/agent-framework` v2**, which supersedes the legacy `.agent-relay/DISPATCH.json` buffer used in earlier versions. See that package's documentation for the task packet schema and state-machine details.
 
 ---
 
@@ -103,8 +93,8 @@ In an existing application:
 The package is published to npm as `@epicscrum/codesentry` (or can be installed from GitHub):
 
 ```bash
-# 1. Add as a development dependency
-npm install -D @epicscrum/codesentry
+# 1. Add as a development dependency, pinned to an exact version (recommended for consumer apps)
+npm install -D --save-exact @epicscrum/codesentry
 
 #    Or pin to a release tag on GitHub:
 #    npm install -D github:epicscrum/codesentry#v3.2.0
@@ -124,7 +114,7 @@ npx codesentry sync
 
 To update an installed copy later: `npm update @epicscrum/codesentry` (or re-run the install command with a new `#tag`), then `npx codesentry sync`.
 
-See [§3.1](#31-codesentry-engine--rules--configuration) for scan flags, configuration and the rule catalogue.
+See [§3.1](#31-codesentry-engine--rules--configuration) for scan flags, configuration and the rule catalogue. For guidance on choosing and pinning packages in consumer apps, see the [EpicScrum Package Selection Guide](https://github.com/epicscrum/EpicScrum/blob/main/docs/package-selection-guide.md).
 
 ### Option B: Bootstrap a Greenfield Project (Template Repository)
 
@@ -178,7 +168,19 @@ import { scan, runOrphanCheck, appliesTo, scanLines } from "@colin/codesentry";
 // Finding:       { rule, severity: "error"|"warn"|"info", targetToken, snippet, recommendation, meta? }
 ```
 
-Maintainers: `npm test` (node:test suite) and `npm run health` must both pass before publishing.
+### 3.2 Verification
+
+Before publishing or merging, run:
+
+```bash
+npm run health   # rule-pack integrity (drift, invalid / duplicate rules)
+npm test         # node:test suite
+npm run smoke    # ESM entry-point imports + `bin/cli.mjs --help` sanity check
+```
+
+All three must exit `0`. The `publish` workflow (`.github/workflows/publish.yml`) runs them in that order before `npm publish`.
+
+> **Note:** `examples/` currently contains an app-specific reference project. Replacing it with a generic, app-agnostic example is a tracked follow-up — do not delete `examples/` in the meantime.
 
 ---
 

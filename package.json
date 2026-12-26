@@ -28,6 +28,7 @@
     "scan": "node ./bin/cli.mjs scan",
     "health": "node ./bin/cli.mjs health --strict",
     "test": "node --test \"codesentry/tests/*.test.mjs\"",
+    "smoke": "node scripts/smoke.mjs",
     "prepublishOnly": "npm run health && npm test"
   },
   "dependencies": {
@@ -44,7 +45,8 @@
     "9-pillars"
   ],
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "repository": {
     "type": "git",

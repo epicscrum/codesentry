@@ -23,6 +23,7 @@ jobs:
       - run: npm ci
       - run: npm run health
       - run: npm test
+      - run: npm run smoke
       - run: npm pack --dry-run
       - run: npm publish --access public --provenance
 
