@@ -53,5 +53,5 @@
     "url": "git+https://github.com/epicscrum/codesentry.git"
   },
   "author": "Colin Cullis",
-  "license": "UNLICENSED"
+  "license": "MIT"
 }
